@@ -1,0 +1,51 @@
+name: Compiler Theatre
+
+on:
+  push:
+    # Modifier la page du site ne relance pas la compilation.
+    paths-ignore:
+      - "index.html"
+      - "hero.jpg"
+      - "icon.png"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extraire le projet
+        run: if [ -f Theatre-source.zip ]; then unzip -o Theatre-source.zip -d .; fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Compiler l'APK
+        run: gradle assembleRelease --no-daemon --stacktrace
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+
+      - name: Renommer
+        run: cp app/build/outputs/apk/release/app-release.apk Theatre.apk
+
+      - name: Lire la version
+        id: version
+        run: echo "name=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Le Grand Écran ${{ steps.version.outputs.name }}
+          body: "Version ${{ steps.version.outputs.name }}"
+          files: Theatre.apk
+          make_latest: true
