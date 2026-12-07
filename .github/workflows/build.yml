@@ -32,8 +32,6 @@ jobs:
 
       - name: Compiler l'APK
         run: gradle assembleRelease --no-daemon --stacktrace
-        env:
-          TMDB_KEY: ${{ secrets.TMDB_KEY }}
 
       - name: Renommer
         run: cp app/build/outputs/apk/release/app-release.apk Theatre.apk
