@@ -13,6 +13,25 @@ html{scroll-behavior:smooth}body{margin:0;background:#120F18}
 a{color:#F5B731}a:hover{color:#FFD27A}
 .btn-gold:hover{background:#FFD27A !important}
 .btn-ghost:hover{border-color:#F5B731 !important;color:#F5B731 !important}
+
+.ge-guide{position:absolute;right:4%;bottom:-36px;width:clamp(110px,15vw,200px);filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.ge-bubble{position:absolute;right:calc(4% + clamp(100px,14vw,190px));bottom:clamp(110px,16vw,200px);background:#FFF6E2;color:#1A1206;font-weight:600;font-size:15px;padding:10px 16px;border-radius:16px 16px 4px 16px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:ge-bub 6s ease-in-out infinite}
+.ge-guide *{transform-box:view-box}
+.ge-bob{animation:ge-bob 6s ease-in-out infinite}
+.ge-wave{transform-origin:78px 124px;animation:ge-wave 6s ease-in-out infinite}
+.ge-throw{transform-origin:124px 124px;animation:ge-throw 6s ease-in-out infinite}
+.ge-fly{animation:ge-fly 6s cubic-bezier(.3,0,.4,1) infinite}
+.ge-spin{transform-origin:150px 160px;animation:ge-spin 6s linear infinite}
+.ge-blink{transform-origin:100px 80px;animation:ge-blink 6s infinite}
+@keyframes ge-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}46%,62%{transform:translateY(2px)}}
+@keyframes ge-wave{0%,40%,100%{transform:rotate(0)}6%,18%,30%{transform:rotate(-14deg)}12%,24%,36%{transform:rotate(12deg)}}
+@keyframes ge-throw{0%,40%,80%,100%{transform:rotate(0)}44%{transform:rotate(18deg)}50%{transform:rotate(-70deg)}70%{transform:rotate(-70deg)}}
+@keyframes ge-fly{0%,46%,78%,100%{transform:translate(0,0)}62%{transform:translate(-14px,-150px)}}
+@keyframes ge-spin{0%,46%{transform:rotate(0)}78%,100%{transform:rotate(-720deg)}}
+@keyframes ge-blink{0%,88%,92%,100%{transform:scaleY(1)}90%{transform:scaleY(.1)}}
+@keyframes ge-bub{0%,2%{opacity:0;transform:translateY(6px)}8%,38%{opacity:1;transform:translateY(0)}44%,100%{opacity:0;transform:translateY(6px)}}
+@media (max-width:640px){.ge-bubble{display:none}}
+@media (prefers-reduced-motion:reduce){.ge-guide *,.ge-bubble{animation:none !important}}
 </style>
 </head>
 <body>
@@ -31,7 +50,49 @@ a{color:#F5B731}a:hover{color:#FFD27A}
 </header>
 
 <section id="haut" style="max-width: 1200px; margin: 0 auto; padding: 8px 24px 0">
+<div style="position: relative">
 <img src="hero.jpg" alt="Le Grand Écran : une scène de théâtre, rideaux rouges ouverts sur le titre doré" style="display: block; width: 100%; height: auto; border-radius: 24px; border: 1px solid #2F2A3B">
+<div class="ge-bubble">Bonne séance !</div>
+<div class="ge-guide"><svg viewBox="0 0 200 270" width="100%" role="img" aria-label="Petit placeur de cinéma qui fait coucou et lance son piolet" style="display: block; overflow: visible">
+<ellipse cx="100" cy="258" rx="46" ry="7" fill="#000000" opacity="0.35"/>
+<g class="ge-bob">
+<path d="M84 196 L80 246" stroke="#1F2240" stroke-width="16" stroke-linecap="round"/>
+<path d="M116 196 L122 246" stroke="#1F2240" stroke-width="16" stroke-linecap="round"/>
+<path d="M66 250 q6 -12 20 -6 l2 8 h-22z" fill="#141018"/>
+<path d="M134 250 q-6 -12 -20 -6 l-2 8 h22z" fill="#141018"/>
+<path d="M74 118 q26 -12 52 0 l8 70 q-34 14 -68 0z" fill="#8E1B2A"/>
+<path d="M100 114 l-12 6 l12 40 l12 -40z" fill="#F4EEE4"/>
+<path d="M92 126 l8 4 l8 -4 l-2 8 l-6 -2 l-6 2z" fill="#F5B731"/>
+<circle cx="100" cy="150" r="3" fill="#F5B731"/><circle cx="100" cy="164" r="3" fill="#F5B731"/><circle cx="100" cy="178" r="3" fill="#F5B731"/>
+<path d="M66 186 q34 12 68 0 l-2 10 q-32 10 -64 0z" fill="#6E1420"/>
+<g class="ge-wave">
+<path d="M78 124 L58 92 L50 62" stroke="#8E1B2A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M44 46 q-4 10 2 18 q8 6 14 -2 l4 -16 q-2 -4 -5 0 l-3 9 l0 -14 q-3 -4 -5 0 l-1 12 l-2 -14 q-3 -3 -5 1 l0 14 l-3 -10 q-3 -2 -4 2z" fill="#F2C29A"/>
+</g>
+<g class="ge-throw">
+<path d="M124 124 L140 150 L146 170" stroke="#8E1B2A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g class="ge-fly"><g class="ge-spin">
+<path d="M150 108 L146 214" stroke="#7A4A26" stroke-width="5" stroke-linecap="round"/>
+<path d="M146 214 l-1 8" stroke="#B9C2CC" stroke-width="4" stroke-linecap="round"/>
+<path d="M134 104 q16 -8 34 -4 l-2 6 q-8 -1 -12 2 l-4 6 l-4 -4 q-6 -4 -12 -2z" fill="#D7DEE6" stroke="#8C96A3" stroke-width="1.2"/>
+<path d="M168 100 q12 6 18 22 q-10 -10 -22 -14z" fill="#D7DEE6" stroke="#8C96A3" stroke-width="1.2"/>
+</g></g>
+<circle cx="146" cy="172" r="8" fill="#F2C29A"/>
+<rect x="93" y="100" width="14" height="14" rx="4" fill="#E9B48A"/>
+<circle cx="100" cy="76" r="30" fill="#F2C29A"/>
+<circle cx="70" cy="80" r="6" fill="#E9B48A"/><circle cx="130" cy="80" r="6" fill="#E9B48A"/>
+<path d="M70 72 q2 -30 32 -30 q28 0 28 28 q-8 -12 -22 -12 q-6 8 -22 8 q-10 0 -16 6z" fill="#3B2416"/>
+<g class="ge-blink"><ellipse cx="89" cy="80" rx="4" ry="5.5" fill="#1B1420"/><ellipse cx="111" cy="80" rx="4" ry="5.5" fill="#1B1420"/></g>
+<circle cx="90.5" cy="78" r="1.4" fill="#FFFFFF"/><circle cx="112.5" cy="78" r="1.4" fill="#FFFFFF"/>
+<circle cx="82" cy="92" r="5" fill="#E8907A" opacity="0.5"/><circle cx="118" cy="92" r="5" fill="#E8907A" opacity="0.5"/>
+<path d="M90 94 q10 10 20 0" stroke="#7A2A22" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M76 52 q0 -14 24 -14 q24 0 24 14 l-2 6 q-22 -6 -44 0z" fill="#F5B731"/>
+<path d="M76 54 q24 -6 48 0 l-1 6 q-23 -6 -46 0z" fill="#8E1B2A"/>
+<circle cx="100" cy="40" r="3.5" fill="#FFD27A"/>
+</g>
+</svg></div>
+</div>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 48px 0 24px">
 <h1 style="margin: 0; font-size: clamp(32px, 5vw, 56px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; max-width: 900px">Tes films du NAS sur ta TV Android, comme au cinéma</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C9C3D6; max-width: 720px">Le Grand Écran transforme les films stockés sur ton NAS en plateforme de streaming à la maison : jaquettes, résumés, bandes-annonces et reprise de lecture. Gratuit, sans publicité, sans abonnement.</p>
@@ -39,7 +100,7 @@ a{color:#F5B731}a:hover{color:#FFD27A}
 <a href="#telecharger" class="btn-gold" style="display: inline-flex; align-items: center; gap: 10px; background: #F5B731; color: #1A1206; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 30px; border-radius: 999px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1206" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Télécharger l’application</a>
 <a href="#fonctions" class="btn-ghost" style="display: inline-flex; align-items: center; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 18px; padding: 15px 28px; border-radius: 999px; border: 1.5px solid #4A4259">Voir les fonctions</a>
 </div>
-<p style="margin: 6px 0 0; font-size: 14px; color: #A39BB3">Android TV et Google TV · NAS UGREEN, Synology, QNAP, PC… · Version 3.3</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #A39BB3">Android TV et Google TV · NAS UGREEN, Synology, QNAP, PC… · <span id="ge-version-hero">Version 3.4</span></p>
 </div>
 </section>
 
@@ -151,6 +212,9 @@ a{color:#F5B731}a:hover{color:#FFD27A}
 </div>
 </section>
 
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 28px; display: flex; justify-content: center">
+<span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: #C9C3D6; background: #1E1A28; border: 1px solid #2F2A3B; border-radius: 999px; padding: 8px 18px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4CC38A"></span><span id="ge-version">Version 3.4 · décembre 2026</span></span>
+</div>
 <footer style="border-top: 1px solid #2A2433">
 <div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 14px; line-height: 1.6; color: #A39BB3">
 <span>Le Grand Écran · <span style="color: #F5B731">MadJer 2026-2027</span></span>
@@ -159,5 +223,20 @@ a{color:#F5B731}a:hover{color:#FFD27A}
 </div>
 </footer>
 </div>
+<script>
+// Affiche la version de la dernière mise à jour publiée sur GitHub.
+fetch("https://api.github.com/repos/JerMad73/theatre/releases/latest")
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (rel) {
+    if (!rel) return;
+    var m = /([0-9]+(?:\.[0-9]+)+)/.exec((rel.name || "") + " " + (rel.body || ""));
+    if (!m) return;
+    var d = new Date(rel.published_at).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+    document.getElementById("ge-version").textContent = "Version " + m[1] + " · " + d;
+    var hero = document.getElementById("ge-version-hero");
+    if (hero) hero.textContent = "Version " + m[1];
+  })
+  .catch(function () {});
+</script>
 </body>
 </html>
