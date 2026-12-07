@@ -1,4 +1,4 @@
-name: Compiler Theatre
+name: Compiler Le Grand Ecran
 
 on:
   push:
@@ -42,7 +42,8 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ github.run_number }}
+          # Étiquette unique à chaque compilation (jamais réutilisée).
+          tag_name: v${{ steps.version.outputs.name }}-build${{ github.run_id }}
           name: Le Grand Écran ${{ steps.version.outputs.name }}
           body: "Version ${{ steps.version.outputs.name }}"
           files: Theatre.apk
