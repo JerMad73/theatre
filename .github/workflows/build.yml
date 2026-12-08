@@ -45,6 +45,9 @@ jobs:
           # Étiquette unique à chaque compilation (jamais réutilisée).
           tag_name: v${{ steps.version.outputs.name }}-build${{ github.run_id }}
           name: Le Grand Écran ${{ steps.version.outputs.name }}
-          body: "Version ${{ steps.version.outputs.name }}"
+          body: "Version ${{ steps.version.outputs.name }} (test)"
           files: Theatre.apk
-          make_latest: true
+          # Chaque compilation est d'abord une VERSION DE TEST : seules les TV en « Versions de test »
+          # la reçoivent. Pour la donner à tout le monde : Actions → « Publier pour tous » → Run workflow.
+          prerelease: true
+          make_latest: false
