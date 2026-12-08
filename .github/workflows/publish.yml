@@ -1,0 +1,28 @@
+name: Publier pour tous
+
+# Bouton « Run workflow » dans l'onglet Actions :
+# la dernière version de test devient la version officielle (mises à jour, Downloader, site).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publier la dernière version de test
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=$(gh release list -R "$GITHUB_REPOSITORY" --limit 30 --json tagName,isPrerelease,createdAt \
+                --jq '[.[] | select(.isPrerelease)] | sort_by(.createdAt) | last | .tagName')
+          if [ -z "$TAG" ] || [ "$TAG" = "null" ]; then
+            echo "Aucune version de test à publier."
+            exit 1
+          fi
+          NAME=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json name --jq .name)
+          VERSION=$(echo "$NAME" | grep -oE '[0-9]+(\.[0-9]+)+' | head -1)
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --prerelease=false --latest --notes "Version $VERSION"
+          echo "Publiée pour tous : $NAME ($TAG)"
